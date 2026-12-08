@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#800020">
+  <title>Page Not Found | Abu David Mckenn</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .not-found { min-height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; }
+    .not-found h1 { font-size: clamp(48px, 10vw, 96px); color: var(--burgundy); margin: 0 0 12px; line-height: 1.1; }
+    .not-found p { color: var(--body); font-size: 18px; margin: 0 0 24px; }
+    .not-found .btn { margin: 8px; }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">🌙</button>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="/" aria-label="Abu David Mckenn home">
+        <img src="assets/abu-david-mckenn-portrait.svg" alt="" width="42" height="42">
+        <span>Abu David Mckenn</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#testimonials">Testimonials</a>
+        <a class="nav-link" href="#skills">Skills</a>
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#email-references">Email References</a>
+        <a class="nav-link nav-contact" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="not-found" aria-label="404 Not Found">
+      <h1>404</h1>
+      <p>This page isn't here — but I am.</p>
+      <div>
+        <a class="btn btn-primary" href="/">Back to Home</a>
+        <a class="btn btn-secondary" href="mailto:abudavidmckenn5@gmail.com?subject=Broken%20Link%20Report">Report Broken Link</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/favicon.svg" alt="" width="32" height="32">
+        <span>Abu David Mckenn</span>
+      </div>
+      <div class="footer-social">
+        <a href="https://linkedin.com/in/abudavidmckenn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+        <a href="https://facebook.com/abudavidmckenn" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="/">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#testimonials">Testimonials</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#email-references">Email References</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="back-top" href="/">Back to top ↑</a>
+    </div>
+    <p class="cv-note">© 2026 Abu David Mckenn. All rights reserved.</p>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -60,6 +60,74 @@
   });
 
   // ------------------------------------------------------------------
+  // Cookie consent banner
+  // ------------------------------------------------------------------
+  const cookieBanner = document.getElementById("cookieBanner");
+  const cookieAccept = document.getElementById("cookieAccept");
+  const cookieDecline = document.getElementById("cookieDecline");
+  const GA_ID = "G-XXXXXXXXXX"; // Replace with your actual Google Analytics ID
+
+  const cookieConsent = window.localStorage.getItem("adm_cookie_consent");
+
+  if (cookieBanner) {
+    if (cookieConsent === "accepted" || cookieConsent === "declined") {
+      cookieBanner.style.display = "none";
+      if (cookieConsent === "accepted") initGA();
+    } else {
+      cookieBanner.classList.add("visible");
+    }
+
+    cookieAccept.addEventListener("click", () => {
+      window.localStorage.setItem("adm_cookie_consent", "accepted");
+      cookieBanner.classList.remove("visible");
+      announce("Cookie consent accepted");
+      initGA();
+    });
+
+    cookieDecline.addEventListener("click", () => {
+      window.localStorage.setItem("adm_cookie_consent", "declined");
+      cookieBanner.classList.remove("visible");
+      announce("Cookie consent declined");
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // Google Analytics initialization (only after consent)
+  // ------------------------------------------------------------------
+  function initGA() {
+    if (window.gtag && GA_ID !== "G-XXXXXXXXXX") {
+      window.gtag('consent', 'default', {
+        'ad_storage': 'granted',
+        'analytics_storage': 'granted'
+      });
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Web Vitals monitoring (logs to console; send to your endpoint in production)
+  // ------------------------------------------------------------------
+  if ("web-vitals" in window || true) {
+    // Lightweight Core Web Vitals pollyfill-free reporting
+    const reportWebVitals = (onPerfEntry) => {
+      if (onPerfEntry && typeof onPerfEntry === "function") {
+        import("https://unpkg.com/web-vitals@3/dist/web-vitals.attribution.js").then(({ onCLS, onFID, onLCP, onTTFB, onINP }) => {
+          onCLS(onPerfEntry);
+          onFID(onPerfEntry);
+          onLCP(onPerfEntry);
+          onTTFB(onPerfEntry);
+          onINP && onINP(onPerfEntry);
+        }).catch(() => {});
+      }
+    };
+    // Non-blocking: only in production-like environments
+    if (window.location.protocol === "https:" || window.location.hostname === "localhost") {
+      reportWebVitals((entry) => {
+        console.log("[Web Vitals]", entry.name, entry.value, entry.id);
+      });
+    }
+  }
+
+  // ------------------------------------------------------------------
   // Scroll progress bar
   // ------------------------------------------------------------------
   const progressBar = document.querySelector(".scroll-progress-bar");
@@ -199,7 +267,7 @@
   }
 
   // ------------------------------------------------------------------
-  // Projects data + rendering + filtering
+  // Projects data + rendering + filtering + search
   // ------------------------------------------------------------------
   const projects = [
     {
@@ -245,32 +313,36 @@
   ];
 
   const projectGrid = document.getElementById("projectGrid");
-  const filterBtns = document.querySelectorAll(".project-filters .filter-btn");
+  const projectFilterBtns = document.querySelectorAll(".project-filters .filter-btn");
   const modal = document.getElementById("projectModal");
   const modalBackdrop = document.getElementById("modalBackdrop");
   const modalClose = document.getElementById("modalClose");
   const modalTitle = document.getElementById("projectModalTitle");
   const modalBody = document.getElementById("modalBody");
 
-  const renderProjects = (filter = "all") => {
+  let projectFilter = "all";
+  let projectSearch = "";
+
+  const renderProjects = () => {
     if (!projectGrid) return;
 
-    // Update filter button states and counts
-    filterBtns.forEach((btn) => {
-      const active = btn.dataset.filter === filter;
+    projectFilterBtns.forEach((btn) => {
+      const active = btn.dataset.filter === projectFilter;
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
 
-    const counts = {};
-    projects.forEach((p) => { counts[p.category] = (counts[p.category] || 0) + 1; });
-    document.querySelectorAll(".project-filters .filter-btn").forEach((btn) => {
-      const span = btn.querySelector(".filter-count");
-      if (span) span.textContent = counts[btn.dataset.filter] || projects.length;
+    const visible = projects.filter((p) => {
+      const matchFilter = projectFilter === "all" || p.category === projectFilter;
+      const matchSearch = !projectSearch ||
+        p.title.toLowerCase().includes(projectSearch) ||
+        p.summary.toLowerCase().includes(projectSearch) ||
+        p.tags.some((t) => t.toLowerCase().includes(projectSearch)) ||
+        p.details.toLowerCase().includes(projectSearch);
+      return matchFilter && matchSearch;
     });
 
     projectGrid.innerHTML = "";
-    const visible = projects.filter((p) => filter === "all" || p.category === filter);
 
     visible.forEach((project, index) => {
       const card = document.createElement("article");
@@ -304,6 +376,8 @@
 
       projectGrid.appendChild(card);
     });
+
+    announce(`${visible.length} project${visible.length !== 1 ? 's' : ''} displayed`);
   };
 
   const openProjectModal = (id) => {
@@ -356,9 +430,12 @@
     }, { once: true });
   };
 
-  if (filterBtns.length) {
-    filterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => renderProjects(btn.dataset.filter));
+  if (projectFilterBtns.length) {
+    projectFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        projectFilter = btn.dataset.filter;
+        renderProjects();
+      });
     });
   }
 
@@ -410,6 +487,152 @@
         </div>
       </article>
     `).join("");
+  }
+
+  // ------------------------------------------------------------------
+  // Blog data + rendering + search
+  // ------------------------------------------------------------------
+  const blogPosts = [
+    {
+      id: "blog-1",
+      title: "5 Interview Red Flags Every HR Graduate Should Know",
+      excerpt: "Spotting warning signs early in the interview process saves time and protects company culture. Here are five red flags I watch for when screening candidates.",
+      category: "Recruitment",
+      date: "2026-11-20",
+      image: "assets/abu-david-mckenn-portrait.svg",
+      readTime: "4 min read",
+      content: "When interviewing candidates, first impressions matter — but so do patterns. Over the past year supporting recruitment efforts, I've learned to watch for specific behaviors that signal a poor fit. Here are five red flags every HR professional should know..."
+    },
+    {
+      id: "blog-2",
+      title: "Building a 30-60-90 Day Onboarding Plan",
+      excerpt: "A structured onboarding framework helps new hires become productive faster. I share the template I built for streamlining employee integration.",
+      category: "Administration",
+      date: "2026-11-10",
+      image: "assets/abu-david-mckenn-portrait.svg",
+      readTime: "5 min read",
+      content: "New hire onboarding sets the tone for the entire employee experience. Without structure, new team members can feel lost and disengaged. That's why I developed a 30-60-90 day framework..."
+    },
+    {
+      id: "blog-3",
+      title: "Payroll Basics for Small Businesses",
+      excerpt: "Understanding payroll fundamentals is essential for HR administrators. A practical guide to deductions, overtime, and compliance basics.",
+      category: "HR Technology",
+      date: "2026-10-28",
+      image: "assets/abu-david-mckenn-portrait.svg",
+      readTime: "6 min read",
+      content: "Payroll can seem intimidating, but mastering the basics puts you ahead of most HR administrators. This guide covers the essentials every small business owner and HR professional needs..."
+    },
+    {
+      id: "blog-4",
+      title: "Microsoft Excel for HR: Formulas That Save Time",
+      excerpt: "From VLOOKUP to pivot tables, these Excel formulas automate repetitive HR tasks and reduce manual errors.",
+      category: "Technical Skills",
+      date: "2026-10-15",
+      image: "assets/abu-david-mckenn-portrait.svg",
+      readTime: "7 min read",
+      content: "Excel remains the most widely used tool in HR administration. Whether you're tracking attendance, managing leave balances, or preparing reports, knowing the right formulas..."
+    }
+  ];
+
+  const blogGrid = document.getElementById("blogGrid");
+  const blogSearch = document.getElementById("blogSearch");
+  const blogSearchClear = document.getElementById("blogSearchClear");
+  let blogSearchTerm = "";
+
+  const renderBlog = () => {
+    if (!blogGrid) return;
+
+    const visible = blogPosts.filter((p) => {
+      const match = !blogSearchTerm ||
+        p.title.toLowerCase().includes(blogSearchTerm) ||
+        p.excerpt.toLowerCase().includes(blogSearchTerm) ||
+        p.category.toLowerCase().includes(blogSearchTerm) ||
+        p.content.toLowerCase().includes(blogSearchTerm);
+      return match;
+    });
+
+    blogGrid.innerHTML = visible.map((post, index) => `
+      <article class="blog-card reveal" style="animation-delay:${index * 0.06}s">
+        <div class="blog-media">
+          <picture>
+            <source srcset="${post.image}" type="image/svg+xml">
+            <img src="${post.image}" alt="${post.title}" loading="lazy" width="400" height="180">
+          </picture>
+          <span class="blog-tag">${post.category}</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span>${post.category}</span>
+            <span>${post.date}</span>
+            <span>${post.readTime}</span>
+          </div>
+          <h3>${post.title}</h3>
+          <p>${post.excerpt}</p>
+          <a href="blog.html#${post.id}" class="blog-read-more">Read article →</a>
+        </div>
+      </article>
+    `).join("");
+
+    const noteEl = document.querySelector(".search-results-note");
+    if (noteEl) {
+      if (blogSearchTerm) {
+        noteEl.textContent = `${visible.length} article${visible.length !== 1 ? 's' : ''} found for "${blogSearchTerm}"`;
+        noteEl.hidden = false;
+      } else {
+        noteEl.hidden = true;
+      }
+    }
+
+    if (visible.length === 0 && blogGrid) {
+      blogGrid.innerHTML = `<div class="email-empty" style="grid-column: 1 / -1;">No articles match your search.</div>`;
+    }
+
+    announce(`${visible.length} blog post${visible.length !== 1 ? 's' : ''} displayed`);
+  };
+
+  if (blogGrid) renderBlog();
+
+  if (blogSearch) {
+    blogSearch.addEventListener("input", (e) => {
+      blogSearchTerm = e.target.value.toLowerCase().trim();
+      if (blogSearchClear) blogSearchClear.hidden = !blogSearchTerm;
+      renderBlog();
+    });
+  }
+
+  if (blogSearchClear) {
+    blogSearchClear.addEventListener("click", () => {
+      blogSearch.value = "";
+      blogSearchTerm = "";
+      blogSearchClear.hidden = true;
+      renderBlog();
+      blogSearch.focus();
+    });
+  }
+
+  if (projectGrid) {
+    // Add project search input if not present (inject into filters)
+    const projectFilters = document.querySelector(".project-filters");
+    if (projectFilters && !document.getElementById("projectSearch")) {
+      const searchInput = document.createElement("input");
+      searchInput.type = "search";
+      searchInput.id = "projectSearch";
+      searchInput.placeholder = "Search projects…";
+      searchInput.ariaLabel = "Search projects";
+      searchInput.className = "project-search-input";
+      projectFilters.appendChild(searchInput);
+      const style = document.createElement("style");
+      style.textContent = `
+        .project-search-input { flex: 1; min-width: 180px; min-height: 38px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 40px; background: var(--card-bg); color: var(--ink); font-size: 11px; margin-left: 10px; }
+        html.dark .project-search-input { background: var(--card-bg); border-color: var(--line); color: var(--text); }
+      `;
+      document.head.appendChild(style);
+      searchInput.addEventListener("input", (e) => {
+        projectSearch = e.target.value.toLowerCase().trim();
+        renderProjects();
+      });
+    }
   }
 
   // ------------------------------------------------------------------
@@ -602,7 +825,8 @@
           renderEmails(filter);
           announce(`Email filter changed to ${filter}`);
         } else {
-          renderProjects(filter);
+          projectFilter = filter;
+          renderProjects();
           announce(`Project filter changed to ${filter}`);
         }
       });
@@ -702,13 +926,31 @@
   }
 
   // ------------------------------------------------------------------
+  // PWA install prompt handling
+  // ------------------------------------------------------------------
+  let deferredPrompt;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    // Could show a custom "Install App" button here
+    announce("App install available — use browser 'Add to Home Screen'");
+  });
+
+  // ------------------------------------------------------------------
   // Service worker registration (offline cache)
   // ------------------------------------------------------------------
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("/service-worker.js")
         .then((registration) => {
-          // Registration successful
+          registration.addEventListener("updatefound", () => {
+            const installingWorker = registration.installing;
+            installingWorker.addEventListener("statechange", () => {
+              if (installingWorker.state === "installed" && navigator.serviceWorker.controller) {
+                announce("Content updated — refresh for latest version");
+              }
+            });
+          });
         })
         .catch((error) => {
           // Registration failed — offline cache unavailable

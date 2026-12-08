@@ -1,0 +1,62 @@
+{
+  "name": "Abu David Mckenn | HR Professional Portfolio",
+  "short_name": "Abu David Mckenn",
+  "description": "Human Resource Management graduate focused on recruitment, administration, employee relations, HR technology, and business development.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F4F2",
+  "theme_color": "#800020",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["business", "portfolio", "hr"],
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "48x48",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/apple-touch-icon.svg",
+      "sizes": "180x180",
+      "type": "image/svg+xml"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/abu-david-mckenn-portrait.svg",
+      "sizes": "400x500",
+      "type": "image/svg+xml",
+      "label": "Abu David Mckenn portfolio hero section"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Contact",
+      "short_name": "Contact",
+      "url": "/#contact",
+      "description": "Get in touch with Abu David Mckenn",
+      "icons": [{ "src": "assets/favicon.svg", "sizes": "48x48" }]
+    },
+    {
+      "name": "CV",
+      "short_name": "CV",
+      "url": "/cv.html",
+      "description": "Download CV",
+      "icons": [{ "src": "assets/favicon.svg", "sizes": "48x48" }]
+    }
+  ]
+}

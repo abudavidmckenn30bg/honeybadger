@@ -16,7 +16,8 @@
   <meta name="twitter:description" content="Human Resource Management graduate focused on people, recruitment, administration, and productive workplaces.">
   <meta name="twitter:image" content="assets/abu-david-mckenn-portrait.svg">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.svg">
+  <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,13 +41,36 @@
       "addressCountry": "SL"
     },
     "knowsAbout": ["Human Resource Management", "Recruitment", "Employee Relations", "Payroll Basics", "HR Administration", "Microsoft Office", "Business Development"],
-    "sameAs": []
+    "sameAs": [
+      "https://linkedin.com/in/abudavidmckenn",
+      "https://facebook.com/abudavidmckenn"
+    ]
   }
+  </script>
+  <!-- Google Analytics (placeholder - replace G-XXXXXXXXXX with your ID) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
   </script>
 </head>
 <body>
-  <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">🌙</button>
+  <!-- Cookie consent banner -->
+  <div class="cookie-banner" id="cookieBanner" aria-labelledby="cookieTitle" aria-describedby="cookieDesc">
+    <div class="cookie-content">
+      <div>
+        <h3 id="cookieTitle">We use cookies</h3>
+        <p id="cookieDesc">This site uses Google Analytics and essential cookies to improve your experience. By continuing, you accept our use of cookies.</p>
+      </div>
+      <div class="cookie-actions">
+        <button class="btn btn-secondary" id="cookieAccept">Accept</button>
+        <button class="btn" id="cookieDecline">Decline</button>
+      </div>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <div class="nav-shell">
@@ -65,6 +89,7 @@
         <a class="nav-link" href="#testimonials">Testimonials</a>
         <a class="nav-link" href="#skills">Skills</a>
         <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#blog">Blog</a>
         <a class="nav-link" href="#email-references">Email References</a>
         <a class="nav-link nav-contact" href="#contact">Contact</a>
       </nav>
@@ -84,6 +109,7 @@
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact">Contact Me</a>
             <a class="btn btn-secondary" href="mailto:abudavidmckenn5@gmail.com?subject=Professional%20Opportunity">Discuss an Opportunity</a>
+            <a class="btn btn-secondary" href="https://calendly.com/abudavidmckenn" target="_blank" rel="noopener noreferrer">Book a Call</a>
           </div>
           <div class="stats" aria-label="Professional highlights">
             <div><strong>15+</strong><span>Skills</span></div>
@@ -122,6 +148,7 @@
               <p>HR Management Professional</p>
               <a href="mailto:abudavidmckenn5@gmail.com">abudavidmckenn5@gmail.com</a>
               <a href="https://wa.me/23231297087" target="_blank" rel="noopener noreferrer">+232 31 297 087</a>
+              <a href="assets/cv.pdf" download class="cv-download-btn">Download CV (PDF)</a>
             </div>
           </div>
           <p class="lead">I am a <strong>Human Resource Management graduate</strong> with experience in administration, customer service, recruitment support, and workplace organization. I enjoy learning new technologies and continuously improving my professional skills.</p>
@@ -256,8 +283,21 @@
       </div>
     </section>
 
-    <section class="section section-anchor email-section" id="email-references">
+    <section class="section section-anchor blog-section" id="blog">
       <div class="section-heading reveal stagger-5">
+        <p class="eyebrow">Latest thoughts</p>
+        <h2>Blog &amp; <span>Articles</span></h2>
+        <div class="heading-line"></div>
+      </div>
+      <div class="blog-search-wrap">
+        <input type="search" id="blogSearch" placeholder="Search articles…" aria-label="Search blog posts">
+        <button class="btn btn-secondary" id="blogSearchClear" hidden>Clear</button>
+      </div>
+      <div class="blog-grid" id="blogGrid"></div>
+    </section>
+
+    <section class="section section-anchor email-section" id="email-references">
+      <div class="section-heading reveal stagger-6">
         <p class="eyebrow">Correspondence</p>
         <h2>Email <span>References</span></h2>
         <div class="heading-line"></div>
@@ -292,7 +332,7 @@
     </section>
 
     <section class="contact-section section-anchor" id="contact">
-      <div class="contact-inner reveal stagger-6">
+      <div class="contact-inner reveal stagger-7">
         <div class="contact-copy">
           <p class="eyebrow">Let's connect</p>
           <h2>Ready to build better <span>workplaces?</span></h2>
@@ -300,6 +340,7 @@
           <div class="contact-actions">
             <a class="contact-action email-action" href="mailto:abudavidmckenn5@gmail.com"><span>Email me</span><strong>abudavidmckenn5@gmail.com</strong></a>
             <a class="contact-action whatsapp-action" href="https://wa.me/23231297087" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><strong>+232 31 297 087</strong></a>
+            <a class="contact-action calendar-action" href="https://calendly.com/abudavidmckenn" target="_blank" rel="noopener noreferrer"><span>Book a Call</span><strong>Calendly</strong></a>
           </div>
         </div>
         <form class="contact-form" id="contactForm" novalidate>
@@ -313,7 +354,7 @@
           <input id="visitorSubject" name="subject" type="text" placeholder="What would you like to discuss?" minlength="3" required>
           <label for="visitorMessage">Message</label>
           <textarea id="visitorMessage" name="message" rows="5" placeholder="Write your message here..." minlength="10" required></textarea>
-          <button class="btn btn-primary form-submit" type="submit">Continue to Email</button>
+          <button class="btn btn-primary form-submit" type="submit">Send via Email</button>
           <p class="form-notice" id="formNotice" role="status" aria-live="polite">Your email app will open — please send the message from there.</p>
         </form>
       </div>
@@ -331,11 +372,11 @@
         <a href="https://facebook.com/abudavidmckenn" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
       </div>
       <nav aria-label="Footer navigation">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#testimonials">Testimonials</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#email-references">Email References</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#testimonials">Testimonials</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#blog">Blog</a><a href="#email-references">Email References</a><a href="#contact">Contact</a>
       </nav>
       <a class="back-top" href="#top">Back to top ↑</a>
     </div>
-    <p class="cv-note">CV <a href="cv.html" style="color:var(--burgundy);text-decoration:underline;">download</a> · Last updated December 2026</p>
+    <p class="cv-note">CV <a href="assets/cv.pdf" download style="color:var(--burgundy);text-decoration:underline;">download PDF</a> · Last updated December 2026</p>
   </footer>
 
   <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>

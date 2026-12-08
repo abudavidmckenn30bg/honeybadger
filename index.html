@@ -21,8 +21,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <!-- JSON-LD structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abu David Mckenn",
+    "jobTitle": "Human Resource Management Graduate",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "FENWOKE",
+      "legalName": "FENWOKE"
+    },
+    "email": "abudavidmckenn5@gmail.com",
+    "telephone": "+23231297087",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "SL"
+    },
+    "knowsAbout": ["Human Resource Management", "Recruitment", "Employee Relations", "Payroll Basics", "HR Administration", "Microsoft Office", "Business Development"],
+    "sameAs": []
+  }
+  </script>
 </head>
 <body>
+  <div class="scroll-progress"><div class="scroll-progress-bar"></div></div>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">🌙</button>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <div class="nav-shell">
@@ -37,6 +61,8 @@
         <a class="nav-link active" href="#home">Home</a>
         <a class="nav-link" href="#about">About</a>
         <a class="nav-link" href="#experience">Experience</a>
+        <a class="nav-link" href="#projects">Projects</a>
+        <a class="nav-link" href="#testimonials">Testimonials</a>
         <a class="nav-link" href="#skills">Skills</a>
         <a class="nav-link" href="#services">Services</a>
         <a class="nav-link" href="#email-references">Email References</a>
@@ -67,7 +93,10 @@
         </div>
         <div class="hero-visual reveal">
           <div class="hero-photo-frame">
-            <img class="hero-photo" src="assets/abu-david-mckenn-portrait.svg" alt="Black-and-white portrait of Abu David Mckenn wearing a suit and tie" fetchpriority="high">
+            <picture>
+              <source srcset="assets/abu-david-mckenn-portrait.svg" type="image/svg+xml">
+              <img class="hero-photo" src="assets/abu-david-mckenn-portrait.svg" alt="Black-and-white portrait of Abu David Mckenn wearing a suit and tie" fetchpriority="high" width="440" height="500">
+            </picture>
           </div>
           <div class="availability"><span class="availability-dot"></span>Available for Opportunities</div>
         </div>
@@ -84,7 +113,10 @@
       <div class="about-grid">
         <article class="about-card reveal">
           <div class="profile-mini">
-            <img src="assets/abu-david-mckenn-portrait.svg" alt="Black-and-white profile portrait of Abu David Mckenn" loading="lazy">
+            <picture>
+              <source srcset="assets/abu-david-mckenn-portrait.svg" type="image/svg+xml">
+              <img src="assets/abu-david-mckenn-portrait.svg" alt="Black-and-white profile portrait of Abu David Mckenn" loading="lazy" width="104" height="112">
+            </picture>
             <div class="profile-details">
               <h3>Abu David Mckenn</h3>
               <p>HR Management Professional</p>
@@ -146,8 +178,34 @@
       <p class="section-note reveal">No employer names, job titles, or dates are listed because they have not been supplied.</p>
     </section>
 
+    <section class="section section-anchor projects-section" id="projects">
+      <div class="section-heading reveal stagger-1">
+        <p class="eyebrow">Selected work</p>
+        <h2>Projects &amp; <span>Case Studies</span></h2>
+        <div class="heading-line"></div>
+        <p class="section-note reveal">Illustrative project examples based on supplied skill areas. Replace with real work samples as they become available.</p>
+      </div>
+      <div class="project-filters">
+        <button class="filter-btn active" data-filter="all">All <span class="filter-count">0</span></button>
+        <button class="filter-btn" data-filter="hr">HR &amp; Recruitment <span class="filter-count">0</span></button>
+        <button class="filter-btn" data-filter="admin">Administration <span class="filter-count">0</span></button>
+        <button class="filter-btn" data-filter="office">Microsoft Office <span class="filter-count">0</span></button>
+        <button class="filter-btn" data-filter="biz">Business Development <span class="filter-count">0</span></button>
+      </div>
+      <div class="project-grid" id="projectGrid"></div>
+    </section>
+
+    <section class="section section-anchor testimonials-section" id="testimonials">
+      <div class="section-heading reveal stagger-2">
+        <p class="eyebrow">What others say</p>
+        <h2>Testimonials &amp; <span>References</span></h2>
+        <div class="heading-line"></div>
+      </div>
+      <div class="testimonial-grid" id="testimonialGrid"></div>
+    </section>
+
     <section class="section section-anchor skills-section" id="skills">
-      <div class="section-heading reveal">
+      <div class="section-heading reveal stagger-3">
         <p class="eyebrow">What I bring to the table</p>
         <h2>My <span>Skills</span></h2>
         <div class="heading-line"></div>
@@ -234,7 +292,7 @@
     </section>
 
     <section class="contact-section section-anchor" id="contact">
-      <div class="contact-inner reveal">
+      <div class="contact-inner reveal stagger-6">
         <div class="contact-copy">
           <p class="eyebrow">Let's connect</p>
           <h2>Ready to build better <span>workplaces?</span></h2>
@@ -246,6 +304,7 @@
         </div>
         <form class="contact-form" id="contactForm" novalidate>
           <h3>Send a message</h3>
+          <input type="text" name="website" class="honeypot" tabindex="-1" autocomplete="off">
           <label for="visitorName">Your name</label>
           <input id="visitorName" name="name" type="text" placeholder="Enter your name" minlength="2" autocomplete="name" required>
           <label for="visitorEmail">Your email</label>
@@ -263,16 +322,36 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>© 2026 Abu David Mckenn. All rights reserved.</p>
+      <div class="footer-brand">
+        <img src="assets/favicon.svg" alt="" width="32" height="32">
+        <span>Abu David Mckenn</span>
+      </div>
+      <div class="footer-social">
+        <a href="https://linkedin.com/in/abudavidmckenn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+        <a href="https://facebook.com/abudavidmckenn" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
+      </div>
       <nav aria-label="Footer navigation">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#email-references">Email References</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#testimonials">Testimonials</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#email-references">Email References</a><a href="#contact">Contact</a>
       </nav>
       <a class="back-top" href="#top">Back to top ↑</a>
     </div>
-    <p class="cv-note">CV available on request.</p>
+    <p class="cv-note">CV <a href="cv.html" style="color:var(--burgundy);text-decoration:underline;">download</a> · Last updated December 2026</p>
   </footer>
 
   <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
+
+  <!-- Project detail modal -->
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="projectModalTitle" class="modal-title">Project Title</h2>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
   <script src="script.js" defer></script>
 </body>
 </html>

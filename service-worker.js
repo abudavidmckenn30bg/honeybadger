@@ -5,7 +5,7 @@ const ASSETS = [
   "/cv.html",
   "/styles.css",
   "/script.js",
-  "/assets/abu-david-mckenn-portrait.svg",
+  "/assets/abu-david-mckenn-portrait.jpg",
   "/assets/favicon.svg"
 ];
 

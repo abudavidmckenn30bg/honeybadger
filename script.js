@@ -274,7 +274,7 @@
       id: "proj-1",
       title: "Recruitment Support Campaign",
       category: "hr",
-      image: "assets/abu-david-mckenn-portrait.svg",
+      image: "assets/abu-david-mckenn-portrait.jpg",
       summary: "Supported end-to-end recruitment for three open roles, including job posting, candidate screening, interview scheduling, and offer communication.",
       details: "Coordinated the full recruitment lifecycle for an HR graduate placement program. Drafted job descriptions, posted to job boards, screened 40+ applications, scheduled interviews with hiring managers, and communicated outcomes to candidates. Maintained an applicant tracking spreadsheet and ensured GDPR-compliant handling of candidate data.",
       tags: ["Recruitment", "Candidate Communication", "ATS", "Interview Coordination"],
@@ -284,7 +284,7 @@
       id: "proj-2",
       title: "Employee Onboarding Documentation",
       category: "admin",
-      image: "assets/abu-david-mckenn-portrait.svg",
+      image: "assets/abu-david-mckenn-portrait.jpg",
       summary: "Created standardized onboarding checklists, welcome packets, and HR policy summaries to streamline new hire integration.",
       details: "Designed a 30-60-90 day onboarding framework covering document collection, system access setup, orientation scheduling, and manager check-ins. Converted paper-based forms into digital templates using Microsoft Word and Excel, reducing administrative processing time for each new hire.",
       tags: ["Onboarding", "Documentation", "Microsoft Office", "Process Improvement"],
@@ -294,7 +294,7 @@
       id: "proj-3",
       title: "Payroll & Attendance Tracker",
       category: "office",
-      image: "assets/abu-david-mckenn-portrait.svg",
+      image: "assets/abu-david-mckenn-portrait.jpg",
       summary: "Built an Excel-based payroll and attendance tracker with automated calculations for hours, overtime, and basic deductions.",
       details: "Developed a spreadsheet solution using formulas, conditional formatting, and data validation to track employee attendance and calculate monthly payroll entries. Included pivot summaries for management review and protected sheets to prevent accidental formula changes.",
       tags: ["Microsoft Excel", "Payroll", "Data Entry", "Spreadsheet Automation"],
@@ -304,7 +304,7 @@
       id: "proj-4",
       title: "Business Development Outreach",
       category: "biz",
-      image: "assets/abu-david-mckenn-portrait.svg",
+      image: "assets/abu-david-mckenn-portrait.jpg",
       summary: "Conducted outreach to 50+ potential business partners, tracked responses in a CRM-style spreadsheet, and scheduled introductory meetings.",
       details: "Researched target organizations, drafted outreach emails, maintained a contact log with follow-up dates, and coordinated calendar invites for interested parties. Used segmentation to tailor messaging by industry and company size.",
       tags: ["Business Development", "Outreach", "CRM", "Email Communication"],
@@ -449,7 +449,7 @@
       name: "Sarah M.",
       title: "Operations Manager",
       company: "CityGroup",
-      avatar: "assets/abu-david-mckenn-portrait.svg",
+      avatar: "assets/abu-david-mckenn-portrait.jpg",
       quote: "Abu is detail-oriented, organized, and communicates clearly. He handled recruitment support with professionalism and met every deadline.",
       rating: 5
     },
@@ -457,7 +457,7 @@
       name: "James K.",
       title: "HR Director",
       company: "Meridian Partners",
-      avatar: "assets/abu-david-mckenn-portrait.svg",
+      avatar: "assets/abu-david-mckenn-portrait.jpg",
       quote: "Excellent teamwork and leadership. Abu quickly learned our HR processes and became a reliable point of contact for employee inquiries.",
       rating: 5
     },
@@ -465,7 +465,7 @@
       name: "Rachel T.",
       title: "Team Lead",
       company: "TalentBridge",
-      avatar: "assets/abu-david-mckenn-portrait.svg",
+      avatar: "assets/abu-david-mckenn-portrait.jpg",
       quote: "A fast learner and adaptable professional. The onboarding documentation Abu created is still in use across our team.",
       rating: 4
     }
@@ -499,7 +499,7 @@
       excerpt: "Spotting warning signs early in the interview process saves time and protects company culture. Here are five red flags I watch for when screening candidates.",
       category: "Recruitment",
       date: "2026-11-20",
-      image: "assets/abu-david-mckenn-portrait.svg",
+      image: "assets/abu-david-mckenn-portrait.jpg",
       readTime: "4 min read",
       content: "When interviewing candidates, first impressions matter — but so do patterns. Over the past year supporting recruitment efforts, I've learned to watch for specific behaviors that signal a poor fit. Here are five red flags every HR professional should know..."
     },
@@ -509,7 +509,7 @@
       excerpt: "A structured onboarding framework helps new hires become productive faster. I share the template I built for streamlining employee integration.",
       category: "Administration",
       date: "2026-11-10",
-      image: "assets/abu-david-mckenn-portrait.svg",
+      image: "assets/abu-david-mckenn-portrait.jpg",
       readTime: "5 min read",
       content: "New hire onboarding sets the tone for the entire employee experience. Without structure, new team members can feel lost and disengaged. That's why I developed a 30-60-90 day framework..."
     },
@@ -519,7 +519,7 @@
       excerpt: "Understanding payroll fundamentals is essential for HR administrators. A practical guide to deductions, overtime, and compliance basics.",
       category: "HR Technology",
       date: "2026-10-28",
-      image: "assets/abu-david-mckenn-portrait.svg",
+      image: "assets/abu-david-mckenn-portrait.jpg",
       readTime: "6 min read",
       content: "Payroll can seem intimidating, but mastering the basics puts you ahead of most HR administrators. This guide covers the essentials every small business owner and HR professional needs..."
     },
@@ -529,7 +529,7 @@
       excerpt: "From VLOOKUP to pivot tables, these Excel formulas automate repetitive HR tasks and reduce manual errors.",
       category: "Technical Skills",
       date: "2026-10-15",
-      image: "assets/abu-david-mckenn-portrait.svg",
+      image: "assets/abu-david-mckenn-portrait.jpg",
       readTime: "7 min read",
       content: "Excel remains the most widely used tool in HR administration. Whether you're tracking attendance, managing leave balances, or preparing reports, knowing the right formulas..."
     }

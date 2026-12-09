@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <noscript><style>.reveal{opacity:1!important;transform:none!important}.primary-nav{position:static!important;opacity:1!important;visibility:visible!important;transform:none!important}.menu-toggle{display:none!important}</style></noscript>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important}.primary-nav{position:static!important;opacity:1!important;visibility:visible!important;transform:none!important}.menu-toggle{display:none!important}.nav-inline{display:none!important}</style></noscript>
   <style>
     .blog-article { max-width: 700px; margin: 0 auto; padding: 40px 20px; }
     .blog-article-header { text-align: center; margin-bottom: 30px; }
@@ -54,18 +54,24 @@
         <img src="assets/abu-david-mckenn-logo.png" alt="" width="44" height="44">
         <span>Abu David Mckenn</span>
       </a>
+      <nav class="nav-inline" aria-label="Primary navigation">
+        <a class="nav-link" href="/">Home</a>
+        <a class="nav-link" href="/#about">About</a>
+        <a class="nav-link" href="/#projects">Projects</a>
+        <a class="nav-link" href="/#contact">Contact</a>
+      </nav>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav">
         <span></span><span></span><span></span>
       </button>
       <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
-        <a class="nav-link" href="/">Home</a>
-        <a class="nav-link" href="/#about">About</a>
-        <a class="nav-link" href="/#projects">Projects</a>
+        <a class="nav-link nav-main-link" href="/">Home</a>
+        <a class="nav-link nav-main-link" href="/#about">About</a>
+        <a class="nav-link nav-main-link" href="/#projects">Projects</a>
         <a class="nav-link" href="/#testimonials">Testimonials</a>
         <a class="nav-link" href="/#skills">Skills</a>
         <a class="nav-link" href="/#services">Services</a>
         <a class="nav-link" href="/#blog">Blog</a>
-        <a class="nav-link" href="/#contact">Contact</a>
+        <a class="nav-link nav-main-link" href="/#contact">Contact</a>
       </nav>
     </div>
   </header>

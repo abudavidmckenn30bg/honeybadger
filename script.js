@@ -570,6 +570,11 @@
           <h3>${post.title}</h3>
           <p>${post.excerpt}</p>
           <a href="blog.html#${post.id}" class="blog-read-more">Read article →</a>
+          <div class="blog-share">
+            <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(location.origin + 'blog.html#' + post.id)}" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">in</a>
+            <a class="share-btn" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.origin + 'blog.html#' + post.id)}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook">f</a>
+            <a class="share-btn" href="mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(location.origin + 'blog.html#' + post.id)}" aria-label="Share via Email">✉</a>
+          </div>
         </div>
       </article>
     `).join("");

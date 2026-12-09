@@ -34,13 +34,17 @@
   const applyTheme = (theme) => {
     if (theme === "dark" || (!theme && prefersDark.matches)) {
       document.documentElement.classList.add("dark");
-      if (themeToggle) themeToggle.setAttribute("aria-pressed", "true");
-      themeToggle.textContent = "☀️";
+      if (themeToggle) {
+        themeToggle.setAttribute("aria-pressed", "true");
+        themeToggle.textContent = "☀️";
+      }
       window.localStorage.setItem("adm_theme", "dark");
     } else {
       document.documentElement.classList.remove("dark");
-      if (themeToggle) themeToggle.setAttribute("aria-pressed", "false");
-      themeToggle.textContent = "🌙";
+      if (themeToggle) {
+        themeToggle.setAttribute("aria-pressed", "false");
+        themeToggle.textContent = "🌙";
+      }
       window.localStorage.setItem("adm_theme", "light");
     }
   };
@@ -198,6 +202,7 @@
       menuToggle.setAttribute("aria-expanded", String(!isOpen));
       menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
       primaryNav.classList.toggle("open", !isOpen);
+      menuToggle.classList.toggle("open", !isOpen);
       announce(isOpen ? "Navigation closed" : "Navigation opened");
     });
 
@@ -206,6 +211,7 @@
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Open navigation menu");
         primaryNav.classList.remove("open");
+        menuToggle.classList.remove("open");
       });
     });
 
@@ -214,6 +220,7 @@
         menuToggle.setAttribute("aria-expanded", "false");
         menuToggle.setAttribute("aria-label", "Open navigation menu");
         primaryNav.classList.remove("open");
+        menuToggle.classList.remove("open");
         menuToggle.focus();
       }
     });
@@ -236,6 +243,10 @@
     }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
     revealItems.forEach((item) => revealObserver.observe(item));
   }
+  // Fail-safe: never leave content hidden if observation fails
+  window.setTimeout(() => {
+    revealItems.forEach((item) => item.classList.add("visible"));
+  }, 3000);
 
   // ------------------------------------------------------------------
   // Active nav state + scroll-to-top

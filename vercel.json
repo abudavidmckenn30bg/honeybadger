@@ -13,7 +13,6 @@
   ],
   "routes": [
     { "src": "/", "dest": "/index.html" },
-    { "src": "/blog(.*)", "dest": "/blog.html" },
     { "src": "/404(.*)", "dest": "/404.html" },
     { "src": "/cv(.*)", "dest": "/cv.html" }
   ],

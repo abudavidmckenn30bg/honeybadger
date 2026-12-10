@@ -110,7 +110,6 @@
     </div>
   </div>
 
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">🌙</button>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <div class="nav-shell">
@@ -121,7 +120,6 @@
       <nav class="nav-inline" aria-label="Primary navigation">
         <a class="nav-link" href="#home">Home</a>
         <a class="nav-link" href="#about">About</a>
-        <a class="nav-link" href="#projects">Projects</a>
         <a class="nav-link nav-contact" href="#contact">Contact</a>
       </nav>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primaryNav">
@@ -131,12 +129,8 @@
         <a class="nav-link nav-main-link" href="#home">Home</a>
         <a class="nav-link nav-main-link" href="#about">About</a>
         <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link nav-main-link" href="#projects">Projects</a>
-        <a class="nav-link" href="#testimonials">Testimonials</a>
         <a class="nav-link" href="#skills">Skills</a>
         <a class="nav-link" href="#services">Services</a>
-        <a class="nav-link" href="#blog">Blog</a>
-        <a class="nav-link" href="#email-references">Email References</a>
         <a class="nav-link nav-contact nav-main-link" href="#contact">Contact</a>
       </nav>
     </div>
@@ -253,38 +247,7 @@
       <p class="section-note reveal">No employer names, job titles, or dates are listed because they have not been supplied.</p>
     </section>
 
-    <section class="section section-anchor projects-section" id="projects">
-      <div class="section-heading reveal stagger-1">
-        <p class="eyebrow">Selected work</p>
-        <h2>Projects &amp; <span>Case Studies</span></h2>
-        <div class="heading-line"></div>
-        <p class="section-note reveal">Illustrative project examples based on supplied skill areas. Replace with real work samples as they become available.</p>
-      </div>
-      <div class="project-filters">
-        <button class="filter-btn active" data-filter="all">All <span class="filter-count">0</span></button>
-        <button class="filter-btn" data-filter="hr">HR &amp; Recruitment <span class="filter-count">0</span></button>
-        <button class="filter-btn" data-filter="admin">Administration <span class="filter-count">0</span></button>
-        <button class="filter-btn" data-filter="office">Microsoft Office <span class="filter-count">0</span></button>
-        <button class="filter-btn" data-filter="biz">Business Development <span class="filter-count">0</span></button>
-      </div>
-      <div class="project-grid" id="projectGrid">
-        <div class="skeleton"><div class="skeleton-img"></div><div class="skeleton-text long"></div><div class="skeleton-text short"></div></div>
-        <div class="skeleton"><div class="skeleton-img"></div><div class="skeleton-text long"></div><div class="skeleton-text short"></div></div>
-        <div class="skeleton"><div class="skeleton-img"></div><div class="skeleton-text long"></div><div class="skeleton-text short"></div></div>
-      </div>
-    </section>
 
-    <section class="section section-anchor testimonials-section" id="testimonials">
-      <div class="section-heading reveal stagger-2">
-        <p class="eyebrow">What others say</p>
-        <h2>Testimonials &amp; <span>References</span></h2>
-        <div class="heading-line"></div>
-      </div>
-      <div class="testimonial-grid" id="testimonialGrid">
-        <div class="skeleton testimonial-skeleton"><div class="skeleton-img" style="height:72px;width:72px;border-radius:50%;margin:0 auto;"></div><div class="skeleton-text long" style="width:85%;"></div></div>
-        <div class="skeleton testimonial-skeleton"><div class="skeleton-img" style="height:72px;width:72px;border-radius:50%;margin:0 auto;"></div><div class="skeleton-text long" style="width:85%;"></div></div>
-      </div>
-    </section>
 
     <section class="section section-anchor skills-section" id="skills">
       <div class="section-heading reveal stagger-3">
@@ -320,6 +283,7 @@
           <article class="skill-card"><span class="skill-index">04</span><h4>Problem Solving</h4><div class="skill-level" style="--skill-width: 75%"><span></span></div></article>
           <article class="skill-card"><span class="skill-index">05</span><h4>Report Writing</h4><div class="skill-level" style="--skill-width: 75%"><span></span></div></article>
           <article class="skill-card"><span class="skill-index">06</span><h4>Time Management</h4><div class="skill-level" style="--skill-width: 80%"><span></span></div></article>
+          <article class="skill-card"><span class="skill-index">07</span><h4>Vibe Coding &amp; Website Building</h4><p class="skill-desc">Vibe coder who has built many different kinds of websites, from portfolio and business sites to landing pages and web apps, using AI-assisted development and deploying them live on platforms like Vercel and GitHub.</p></article>
         </div>
       </div>
     </section>
@@ -338,53 +302,7 @@
       </div>
     </section>
 
-    <section class="section section-anchor blog-section" id="blog">
-      <div class="section-heading reveal stagger-5">
-        <p class="eyebrow">Latest thoughts</p>
-        <h2>Blog &amp; <span>Articles</span></h2>
-        <div class="heading-line"></div>
-      </div>
-      <div class="blog-search-wrap">
-        <input type="search" id="blogSearch" placeholder="Search articles…" aria-label="Search blog posts">
-        <button class="btn btn-secondary" id="blogSearchClear" hidden>Clear</button>
-      </div>
-      <div class="blog-grid" id="blogGrid"></div>
-    </section>
 
-    <section class="section section-anchor email-section" id="email-references">
-      <div class="section-heading reveal stagger-6">
-        <p class="eyebrow">Correspondence</p>
-        <h2>Email <span>References</span></h2>
-        <div class="heading-line"></div>
-        <p class="section-note">Client-side correspondence log for abudavidmckenn5@gmail.com. Example entries below are illustrative — no mail server is connected. Entries you add are saved only in your own browser.</p>
-      </div>
-      <div class="email-log-wrap">
-        <div class="email-log-panel">
-          <div class="email-filters">
-            <button class="filter-btn active" data-filter="all">All <span class="filter-count">0</span></button>
-            <button class="filter-btn" data-filter="sent">Sent <span class="filter-count">0</span></button>
-            <button class="filter-btn" data-filter="received">Received <span class="filter-count">0</span></button>
-          </div>
-          <div class="email-log" id="emailLog"></div>
-          <div class="email-empty" id="emailEmpty" hidden>No matching emails.</div>
-          <div class="email-add-wrap">
-            <h4>Log a new email</h4>
-            <form class="email-add-form" id="emailAddForm" novalidate>
-              <input id="addFrom" name="from" type="text" placeholder="From (name or address)" required>
-              <input id="addTo" name="to" type="text" placeholder="To (name or address)" required>
-              <select id="addDirection" name="direction">
-                <option value="received">Received</option>
-                <option value="sent">Sent</option>
-              </select>
-              <input id="addSubject" name="subject" type="text" placeholder="Subject" required>
-              <input id="addDate" name="date" type="datetime-local" required>
-              <textarea id="addPreview" name="preview" rows="2" placeholder="Short preview of the message..." required></textarea>
-              <button class="btn btn-primary" type="submit">Add</button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="contact-section section-anchor" id="contact">
       <div class="contact-inner reveal stagger-7">
@@ -438,7 +356,7 @@
         <a href="https://facebook.com/abudavidmckenn" target="_blank" rel="noopener noreferrer" aria-label="Facebook">f</a>
       </div>
       <nav aria-label="Footer navigation">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#testimonials">Testimonials</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#blog">Blog</a><a href="#email-references">Email References</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#contact">Contact</a>
       </nav>
       <a class="back-top" href="#top">Back to top ↑</a>
     </div>
@@ -447,17 +365,6 @@
 
   <button class="scroll-top" id="scrollTop" type="button" aria-label="Scroll to top">↑</button>
 
-  <!-- Project detail modal -->
-  <div class="modal-backdrop" id="modalBackdrop"></div>
-  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h2 id="projectModalTitle" class="modal-title">Project Title</h2>
-        <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
 
   <script src="script.js" defer></script>
 </body>

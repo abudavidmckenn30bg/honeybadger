@@ -25,45 +25,6 @@
   };
 
   // ------------------------------------------------------------------
-  // Dark mode toggle (persisted in localStorage)
-  // ------------------------------------------------------------------
-  const themeToggle = document.getElementById("themeToggle");
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
-  const savedTheme = window.localStorage.getItem("adm_theme");
-
-  const applyTheme = (theme) => {
-    if (theme === "dark" || (!theme && prefersDark.matches)) {
-      document.documentElement.classList.add("dark");
-      if (themeToggle) {
-        themeToggle.setAttribute("aria-pressed", "true");
-        themeToggle.textContent = "☀️";
-      }
-      window.localStorage.setItem("adm_theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      if (themeToggle) {
-        themeToggle.setAttribute("aria-pressed", "false");
-        themeToggle.textContent = "🌙";
-      }
-      window.localStorage.setItem("adm_theme", "light");
-    }
-  };
-
-  applyTheme(savedTheme);
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const isDark = document.documentElement.classList.toggle("dark");
-      applyTheme(isDark ? "dark" : "light");
-      announce(isDark ? "Dark mode enabled" : "Dark mode disabled");
-    });
-  }
-
-  prefersDark.addEventListener("change", (e) => {
-    if (!window.localStorage.getItem("adm_theme")) applyTheme(null);
-  });
-
-  // ------------------------------------------------------------------
   // Cookie consent banner
   // ------------------------------------------------------------------
   const cookieBanner = document.getElementById("cookieBanner");

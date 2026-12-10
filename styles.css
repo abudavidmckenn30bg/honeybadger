@@ -156,13 +156,13 @@ h1 span, h2 span { color: var(--burgundy); }
 .category-heading { display: flex; align-items: center; gap: 13px; margin-bottom: 16px; }
 .category-heading > span { color: var(--burgundy); font-size: 12px; font-weight: 800; }
 .category-heading h3 { margin: 0; color: var(--ink); font-size: 19px; }
-.skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .skill-card { min-height: 106px; padding: 19px 20px; position: relative; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
 .skill-card:hover { transform: translateY(-5px); border-color: #D9B9C1; box-shadow: 0 14px 30px rgba(64, 20, 34, .08); }
 .skill-index { display: block; margin-bottom: 7px; color: var(--burgundy); font-size: 9px; font-weight: 800; letter-spacing: .12em; }
 .skill-card h4 { margin: 0; color: #302A27; font-size: 13px; line-height: 1.45; }
 .services-section { background: var(--cream); }
-.services-grid { width: min(var(--content), 100%); margin: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.services-grid { width: min(var(--content), 100%); margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
 .service-card { padding: 24px 20px; transition: transform .22s ease, box-shadow .22s ease; position: relative; overflow: hidden; }
 .service-card::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--burgundy), #D9B9C1); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease-out); }
 .service-card:hover::after { transform: scaleX(1); }
@@ -339,7 +339,6 @@ h1 span, h2 span { color: var(--burgundy); }
   .about-grid { grid-template-columns: 340px 1fr; }
   .about-side { grid-template-columns: 1fr; }
   .quote-card { grid-column: 1 / -1; }
-  .services-grid { grid-template-columns: repeat(2, 1fr); }
   .contact-inner { gap: 35px; }
   .email-log-wrap { grid-template-columns: 1fr; }
   .email-log { max-height: 420px; }
@@ -386,8 +385,8 @@ h1 span, h2 span { color: var(--burgundy); }
   .about-side { grid-template-columns: 1fr; }
   .quote-card { grid-column: auto; }
   .experience-grid { grid-template-columns: 1fr; }
-  .skill-grid { grid-template-columns: repeat(2, 1fr); }
-  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .skill-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
   .project-grid { grid-template-columns: 1fr; }
   .testimonial-grid { grid-template-columns: 1fr; }
   .contact-section { padding: 70px 20px; }
@@ -426,6 +425,12 @@ h1 span, h2 span { color: var(--burgundy); }
   .email-card { grid-template-columns: 1fr; gap: 10px; padding: 14px; }
   .email-card::before { display: none; }
   .email-actions { grid-column: 1 / -1; justify-content: flex-start; margin-top: 10px; border-top: 1px solid #F0EAE7; padding-top: 10px; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .skill-grid, .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .skill-grid, .services-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

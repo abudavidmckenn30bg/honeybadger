@@ -36,8 +36,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .skip-link:focus { top: 12px; }
 /* ===== Sticky one-row header (Stage 1) ===== */
 .site-header { position: sticky; top: 0; z-index: 900; background: var(--bg-secondary); border-bottom: 1px solid var(--line); box-shadow: 0 4px 14px rgba(25, 15, 18, .05); }
-.nav-shell { width: min(var(--content), 100%); margin: 0 auto; min-height: 64px; padding: 0 16px; display: flex; align-items: center; gap: 16px; }
-.brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--ink); font-size: 15px; font-weight: 750; white-space: nowrap; flex-shrink: 0; }
+.nav-shell { width: min(var(--content), 100%); margin: 0 auto; min-height: 64px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; color: var(--ink); font-size: 1rem; font-weight: 750; white-space: nowrap; flex-shrink: 0; }
 .brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: center top; flex-shrink: 0; }
 .brand span { white-space: nowrap; }
 .menu-toggle { margin-left: auto; }
@@ -348,7 +348,7 @@ h1 span, h2 span { color: var(--burgundy); }
 @media (max-width: 767px) {
   html { scroll-padding-top: 72px; }
   .nav-shell { width: 100%; min-height: 64px; }
-  .brand { font-size: 13px; }
+  .brand { font-size: 1rem; }
   .brand img { width: 44px; height: 44px; }
   .nav-contact { margin-top: 9px; padding: 11px 13px; text-align: center; border: 0; }
   .hero { min-height: 0; padding: 60px 22px 72px; }
